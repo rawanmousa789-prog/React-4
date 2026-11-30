@@ -117,9 +117,28 @@ export default function SginIn() {
           </p>
         </form>
 
-        {showModal && 
-        <Modal closeModal={closeModal} />
-        }
+        {showModal && (
+        <Modal closeModal={closeModal}>
+          <input onChange={(e) => {
+              e.preventDefault();
+              setResetPassword(e.target.value);
+            }
+            }
+            required type="email" placeholder="Your Email" />
+            <button
+              onClick={(e) => {
+                resetPassBTN(e);
+              }}
+            >
+              Reset Password
+            </button>
+            {resetEmail && (
+              <p className="reset-email">
+                Check your email to reset your password.
+              </p>
+            )}
+          </Modal>
+      )}
       </main>
       <Footer />
     </div>

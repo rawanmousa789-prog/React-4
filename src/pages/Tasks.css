@@ -83,3 +83,14 @@
   font-size: 12px;
   margin:0px 10px;
 }
+/* Modal */
+.task-modal{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+}
+.sub-task{
+  display: flex;
+  gap: 8px;
+}

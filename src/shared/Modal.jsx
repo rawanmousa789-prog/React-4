@@ -1,5 +1,5 @@
 
-export default function Modal({closeModal}) {
+export default function Modal({closeModal , children}) {
   return (
     <div className="parent-modal">
           <form className={`modal`}>
@@ -9,24 +9,8 @@ export default function Modal({closeModal}) {
               >
               X
             </div>
-            {/* <input onChange={(e) => {
-              e.preventDefault();
-              setResetPassword(e.target.value);
-            }
-            }
-            required type="email" placeholder="Your Email" />
-            <button
-              onClick={(e) => {
-                resetPassBTN(e);
-              }}
-            >
-              Reset Password
-            </button>
-            {resetEmail && (
-              <p className="reset-email">
-                Check your email to reset your password.
-              </p>
-            )} */}
+            {children}
+            
           </form>
         </div>
   )
