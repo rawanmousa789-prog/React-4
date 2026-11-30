@@ -13,6 +13,8 @@ export default function Tasks() {
   let navigate = useNavigate();
   const [user, loading, error] = useAuthState(auth);
   const [showModal, setShowModal] = useState(false);
+  const [array, setArray] = useState([]);
+  const [subTask, setSubTask] = useState("");
   useEffect(() => {
     if (!user) {
       navigate("/");
@@ -22,6 +24,12 @@ export default function Tasks() {
   const closeModal = () => {
     setShowModal(false);
   };
+  const addSubTask = () => {
+    array.push(subTask);
+    console.log(array)
+    setSubTask("")
+  }
+  
   if (loading) {
     return (
       <div>
@@ -86,16 +94,24 @@ export default function Tasks() {
                       <div className="sub-task">
                         <input
                           onChange={(e) => {
-                            e.preventDefault();
+                            setSubTask(e.target.value);
                           }}
                           required
                           type="text"
                           placeholder="Sub Task"
+                          value={subTask}
                         />
                         <button onClick={(e) => {
-                          e.preventDefault();
+                          e.preventDefault()
+                          addSubTask();
                         }}>add</button>
                       </div>
+                      {array.map((item) => (
+                        <li key={item}>{item}</li>
+                      
+                      )
+                      )}
+                      
 
                       <button onClick={(e) => {
                         e.preventDefault();

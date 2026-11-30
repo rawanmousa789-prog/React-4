@@ -94,3 +94,8 @@
   display: flex;
   gap: 8px;
 }
+.task-modal li{
+  color: #000;
+  list-style-type: circle;
+  list-style-position: inside;
+}
