@@ -3,11 +3,12 @@ import Footer from "../component/Footer";
 import Header from "../component/Header";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { auth } from "../firebase/Config";
+import { auth, db } from "../firebase/Config";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { Helmet } from "react-helmet-async";
 import { FaPlus } from "react-icons/fa6";
 import Modal from "shared/Modal";
+import { doc, setDoc } from "firebase/firestore";
 
 export default function Tasks() {
   let navigate = useNavigate();
@@ -15,6 +16,8 @@ export default function Tasks() {
   const [showModal, setShowModal] = useState(false);
   const [array, setArray] = useState([]);
   const [subTask, setSubTask] = useState("");
+  const [title, setTitle] = useState("");
+
   useEffect(() => {
     if (!user) {
       navigate("/");
@@ -26,10 +29,10 @@ export default function Tasks() {
   };
   const addSubTask = () => {
     array.push(subTask);
-    console.log(array)
-    setSubTask("")
-  }
-  
+    console.log(array);
+    setSubTask("");
+  };
+
   if (loading) {
     return (
       <div>
@@ -86,6 +89,7 @@ export default function Tasks() {
                       <input
                         onChange={(e) => {
                           e.preventDefault();
+                          setTitle(e.target.value);
                         }}
                         required
                         type="text"
@@ -101,21 +105,34 @@ export default function Tasks() {
                           placeholder="Sub Task"
                           value={subTask}
                         />
-                        <button onClick={(e) => {
-                          e.preventDefault()
-                          addSubTask();
-                        }}>add</button>
+                        <button
+                          onClick={(e) => {
+                            e.preventDefault();
+                            addSubTask();
+                          }}
+                        >
+                          add
+                        </button>
                       </div>
                       {array.map((item) => (
                         <li key={item}>{item}</li>
-                      
-                      )
-                      )}
-                      
+                      ))}
 
-                      <button onClick={(e) => {
-                        e.preventDefault();
-                      }}>Submit</button>
+                      <button
+                        onClick={async (e) => {
+                          e.preventDefault();
+                          console.log("waiting");
+                          const idTask = new Date().getTime();
+                          await setDoc(doc(db, "Malak", `${idTask}`), {
+                            id : idTask,
+                            titleTask : title,
+                            details :array ,
+                          });
+                          console.log("done");
+                        }}
+                      >
+                        Submit
+                      </button>
                     </div>
                   </Modal>
                 )}
