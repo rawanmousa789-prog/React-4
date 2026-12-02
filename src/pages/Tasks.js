@@ -1,3 +1,4 @@
+// @ts-ignore
 import "./Tasks.css";
 import Footer from "../component/Footer";
 import Header from "../component/Header";
@@ -28,6 +29,7 @@ export default function Tasks() {
     setShowModal(false);
   };
   const addSubTask = () => {
+    // @ts-ignore
     array.push(subTask);
     console.log(array);
     setSubTask("");
@@ -94,6 +96,7 @@ export default function Tasks() {
                         required
                         type="text"
                         placeholder="Task Name"
+                        value={title}
                       />
                       <div className="sub-task">
                         <input
@@ -123,11 +126,13 @@ export default function Tasks() {
                           e.preventDefault();
                           console.log("waiting");
                           const idTask = new Date().getTime();
-                          await setDoc(doc(db, "Malak", `${idTask}`), {
+                          await setDoc(doc(db, user.uid, `${idTask}`), {
                             id : idTask,
                             titleTask : title,
                             details :array ,
                           });
+                          setArray([]);
+                          setTitle("");
                           console.log("done");
                         }}
                       >
