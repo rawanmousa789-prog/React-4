@@ -8,9 +8,9 @@ import { auth, db } from "../../firebase/Config";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { Helmet } from "react-helmet-async";
 import { FaPlus } from "react-icons/fa6";
-
 import { doc, setDoc } from "firebase/firestore";
 import TaskModal from "./TaskModal";
+import AllTaskSection from "./AllTaskSection";
 
 export default function Tasks() {
   let navigate = useNavigate();
@@ -21,7 +21,7 @@ export default function Tasks() {
   const [title, setTitle] = useState("");
   const [showLoading, setShowLoading] = useState(false);
   const [showMessage, setShowMessage] = useState(false);
-
+  
 
   useEffect(() => {
     if (!user) {
@@ -136,20 +136,7 @@ export default function Tasks() {
               </section>
 
               {/* all tasks */}
-              <section className="tasks-wrapper">
-                <section className="flex all-tasks">
-                  <article className="one-task">
-                    <Link to="/edit-task">
-                      <h2>New Tasks</h2>
-                      <ul>
-                        <li>Sub Task 1</li>
-                        <li>Sub Task 2</li>
-                      </ul>
-                      <p className="time">a day ago</p>
-                    </Link>
-                  </article>
-                </section>
-              </section>
+              <AllTaskSection user={user} />
             </section>
           </main>
 
