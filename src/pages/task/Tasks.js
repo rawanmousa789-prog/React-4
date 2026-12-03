@@ -31,11 +31,15 @@ export default function Tasks() {
 
   const closeModal = () => {
     setShowModal(false);
+    setTitle("");
+    setArray([]);
   };
   const addSubTask = (e) => {
     e.preventDefault();
-    array.push(subTask);
-    console.log(array);
+    if(!array.includes(subTask)){
+      array.push(subTask);
+      
+    }
     setSubTask("");
   };
 
@@ -57,6 +61,7 @@ export default function Tasks() {
                             id : idTask,
                             titleTask : title,
                             details :array ,
+                            completed : false,
                           });
                           setShowLoading(false);
                           setArray([]);
@@ -142,22 +147,6 @@ export default function Tasks() {
                       </ul>
                       <p className="time">a day ago</p>
                     </Link>
-                  </article>
-                  <article dir="auto" className="one-task">
-                    <h2>مهمات جديدة</h2>
-                    <ul>
-                      <li>مهمة فرعية 1</li>
-                      <li>مهمة فرعية 2</li>
-                    </ul>
-                    <p className="time">من يوم مضى</p>
-                  </article>
-                  <article className="one-task">
-                    <h2>New Tasks</h2>
-                    <ul>
-                      <li>Sub Task 1</li>
-                      <li>Sub Task 2</li>
-                    </ul>
-                    <p className="time">a day ago</p>
                   </article>
                 </section>
               </section>
