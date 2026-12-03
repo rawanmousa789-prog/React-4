@@ -99,3 +99,23 @@
   list-style-type: circle;
   list-style-position: inside;
 }
+.task-modal button{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.task .success-message{
+  background-color: #fff;
+  color: #000;
+  font-size: 15px;
+  padding: 6px 10px ;
+  border-radius: 7px;
+  font-weight: 500;
+  position: fixed;
+  top: 120px;
+  transition: 1s;
+}
+.task .fa-check{
+  color: #19a8e3;
+  padding-left: 6px;
+}

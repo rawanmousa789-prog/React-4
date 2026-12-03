@@ -1,7 +1,7 @@
 import Home from './pages/Home';
 import User from './pages/User';
 import Framework from './pages/Framework';
-import Tasks from './pages/Tasks';
+import Tasks from './pages/task/Tasks';
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import {useContext } from "react";
 import Data from "./context/Data";

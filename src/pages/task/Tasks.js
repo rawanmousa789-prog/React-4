@@ -1,15 +1,16 @@
 // @ts-ignore
 import "./Tasks.css";
-import Footer from "../component/Footer";
-import Header from "../component/Header";
+import Footer from "../../component/Footer";
+import Header from "../../component/Header";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { auth, db } from "../firebase/Config";
+import { auth, db } from "../../firebase/Config";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { Helmet } from "react-helmet-async";
 import { FaPlus } from "react-icons/fa6";
-import Modal from "shared/Modal";
+
 import { doc, setDoc } from "firebase/firestore";
+import TaskModal from "./TaskModal";
 
 export default function Tasks() {
   let navigate = useNavigate();
@@ -18,6 +19,9 @@ export default function Tasks() {
   const [array, setArray] = useState([]);
   const [subTask, setSubTask] = useState("");
   const [title, setTitle] = useState("");
+  const [showLoading, setShowLoading] = useState(false);
+  const [showMessage, setShowMessage] = useState(false);
+
 
   useEffect(() => {
     if (!user) {
@@ -28,12 +32,44 @@ export default function Tasks() {
   const closeModal = () => {
     setShowModal(false);
   };
-  const addSubTask = () => {
-    // @ts-ignore
+  const addSubTask = (e) => {
+    e.preventDefault();
     array.push(subTask);
     console.log(array);
     setSubTask("");
   };
+
+
+  const titleInput = (e) => {
+    e.preventDefault();
+    setTitle(e.target.value);
+  }
+  const detailsInput = (e) => {
+    e.preventDefault();
+    setSubTask(e.target.value);
+  }
+  const submitBTN =async (e) => {
+    e.preventDefault();
+                          console.log("waiting");
+                          setShowLoading(true);
+                          const idTask = new Date().getTime();
+                          await setDoc(doc(db, user.uid, `${idTask}`), {
+                            id : idTask,
+                            titleTask : title,
+                            details :array ,
+                          });
+                          setShowLoading(false);
+                          setArray([]);
+                          setTitle("");
+                          setShowModal(false)
+                          setShowMessage(true)
+                          setTimeout(() => {
+                            setShowMessage(false)
+                          }, 3000)
+                          
+                          console.log("done");
+  }
+  
 
   if (loading) {
     return (
@@ -85,62 +121,13 @@ export default function Tasks() {
                 >
                   Add Task <FaPlus />{" "}
                 </button>
-                {showModal && (
-                  <Modal closeModal={closeModal}>
-                    <div className="task-modal">
-                      <input
-                        onChange={(e) => {
-                          e.preventDefault();
-                          setTitle(e.target.value);
-                        }}
-                        required
-                        type="text"
-                        placeholder="Task Name"
-                        value={title}
-                      />
-                      <div className="sub-task">
-                        <input
-                          onChange={(e) => {
-                            setSubTask(e.target.value);
-                          }}
-                          required
-                          type="text"
-                          placeholder="Sub Task"
-                          value={subTask}
-                        />
-                        <button
-                          onClick={(e) => {
-                            e.preventDefault();
-                            addSubTask();
-                          }}
-                        >
-                          add
-                        </button>
-                      </div>
-                      {array.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-
-                      <button
-                        onClick={async (e) => {
-                          e.preventDefault();
-                          console.log("waiting");
-                          const idTask = new Date().getTime();
-                          await setDoc(doc(db, user.uid, `${idTask}`), {
-                            id : idTask,
-                            titleTask : title,
-                            details :array ,
-                          });
-                          setArray([]);
-                          setTitle("");
-                          console.log("done");
-                        }}
-                      >
-                        Submit
-                      </button>
-                    </div>
-                  </Modal>
-                )}
+                {showModal && ( <TaskModal closeModal={closeModal} addSubTask={addSubTask} titleInput={titleInput} 
+                detailsInput={detailsInput} submitBTN={submitBTN} subTask={subTask} title={title} 
+                array={array} showLoading={showLoading} /> )}
+                <p className="success-message"
+                style={{right: showMessage ? "10vw" : "100vw"}}
+                >Task added Successfuly
+                  <i className="fa-solid fa-check"></i></p>
               </section>
 
               {/* all tasks */}

@@ -22,6 +22,8 @@
   overflow-y: auto;
   padding-bottom: 10px;
   box-sizing: border-box;
+  padding-top: 50px;
+  padding-bottom: 20px;
 }
 .close-btn{
   position: absolute;
