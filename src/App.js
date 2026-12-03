@@ -37,7 +37,7 @@ const router = createBrowserRouter([
     element: <SginUp />,
   },
   {
-    path: "/edit-task",
+    path: "/edit-task/:id",
     element: <EditTask/>,
   },
   {

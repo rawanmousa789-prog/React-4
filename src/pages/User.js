@@ -40,7 +40,7 @@ export default function User() {
     return (
       <div>
         <Header />
-        <p>Error: {error}</p>
+        <p>Error: {error.message}</p>
         <Footer />
       </div>
     );
