@@ -1,4 +1,3 @@
-
 import './EditTask.css';
 import Footer from "../../component/Footer";
 import Header from "../../component/Header";
@@ -9,7 +8,7 @@ import SubTaskSection from './SubTaskSection';
 import ButtonSection from './ButtonSection';
 import { auth } from "../../firebase/Config";
 import { useParams } from "react-router";
- 
+
 
 export default function EditTask() {
     const [user, loading, error] = useAuthState(auth);
