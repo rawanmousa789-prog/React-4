@@ -2,7 +2,7 @@ import { useCollection } from "react-firebase-hooks/firestore";
 import { collection } from "firebase/firestore";
 import {  db } from "../../firebase/Config";
 
-export default function ButtonSection({user}) {
+export default function ButtonSection({user , stringId}) {
   const [value, loading, error] = useCollection(collection(db, user.uid));
   return (
     <section className='center mtt'>

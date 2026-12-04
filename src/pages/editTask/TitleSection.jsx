@@ -2,12 +2,12 @@ import { useCollection } from "react-firebase-hooks/firestore";
 import { collection } from "firebase/firestore";
 import {  db } from "../../firebase/Config";
 
-export default function TitleSection({user}) {
+export default function TitleSection({user , stringId}) {
   const [value, loading, error] = useCollection(collection(db, user.uid));
   return (
     <section className='title center'>
           <h1>
-            <input value={'React.js'}
+            <input defaultValue={'React.js'}
             className='title-input center' type="text" placeholder='Task Title' />
             <i className='fas fa-edit'></i>
           </h1>

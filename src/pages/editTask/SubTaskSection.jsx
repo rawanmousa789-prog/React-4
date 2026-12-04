@@ -2,7 +2,7 @@ import { useCollection } from "react-firebase-hooks/firestore";
 import { collection } from "firebase/firestore";
 import {  db } from "../../firebase/Config";
 
-export default function SubTaskSection({user}) {
+export default function SubTaskSection({user , stringId}) {
   const [value, loading, error] = useCollection(collection(db, user.uid));
   return (
     <section className='sub-task mtt'>
