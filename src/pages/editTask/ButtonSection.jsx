@@ -22,9 +22,7 @@ export default function ButtonSection({user , id}) {
     if(value){
   return (
     <section className='center mtt'>
-          <button className='add-sub-task'>Add Sub Task
-            <i className='fas fa-plus'></i>
-          </button>
+          
           <div>
             <button className='delete'>Delete</button>
           </div>

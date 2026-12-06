@@ -2,8 +2,7 @@ import {  db } from "../../firebase/Config";
 import { useDocument } from "react-firebase-hooks/firestore";
 import { doc } from "firebase/firestore";
 
-
-export default function TitleSection({user , id}) {
+export default function TitleSection({user , id ,titleInput}) {
   const [value, loading, error] = useDocument(doc(db, user.uid, id));
 
   if(value){
@@ -11,7 +10,12 @@ export default function TitleSection({user , id}) {
     <section className='title center'>
           <h1>
             <input defaultValue={value.data().titleTask}
-            className='title-input center' type="text" placeholder='Task Title' />
+            className='title-input center' type="text" placeholder='Task Title' 
+            onChange={ (eo) => {
+              titleInput(eo);
+
+            }
+            }/>
             <i className='fas fa-edit'></i>
           </h1>
         </section>
