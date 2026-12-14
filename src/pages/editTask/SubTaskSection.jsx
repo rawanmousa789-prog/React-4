@@ -52,7 +52,8 @@ export default function SubTaskSection({user , id ,completedCheckbox , trashIcon
                 }
                 )}
               </ul>
-              {showAddTask && <div className="add-new-task">
+              {showAddTask && 
+              <form style={{flexDirection:"row"}} className="add-new-task">
                 <input className="add-task" type="text" value={subTask} placeholder="Add Sub Task"
                 onChange={(e) => {
                   setSubTask(e.target.value);
@@ -60,6 +61,7 @@ export default function SubTaskSection({user , id ,completedCheckbox , trashIcon
                 }/>
                 <button className="add" 
                 onClick={async (e) => {
+                  e.preventDefault();
                   await updateDoc(doc(db, user.uid, id), {
 details: arrayUnion(subTask),
 });
@@ -67,11 +69,12 @@ setSubTask("");
                 }
                 }>Add</button>
                 <button className="cancel"
-                onClick={() => {
+                onClick={(e) => {
+                  e.preventDefault();
                   setShowAddTask(false);
                 }
                 }>Cancel</button>
-              </div> }
+              </form> }
 <div>
   
                 <button className='add-sub-task'

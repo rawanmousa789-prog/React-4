@@ -11,6 +11,7 @@ export default function TitleSection({user , id ,titleInput}) {
     <section className='title center'>
           <h1>
             <input ref={inputElement}
+            style={{textDecoration: value.data().completed ? 'line-through red' : null}}
             defaultValue={value.data().titleTask}
             className='title-input center' type="text" placeholder='Task Title' 
             onChange={ (eo) => {
