@@ -6,7 +6,10 @@ import Moment from "react-moment";
 import { useState } from "react";
 
 export default function AllTaskSection({ user }) {
-  const [data , setData] = useState(query(collection(db, user.uid), orderBy("id")));
+  const allTasksQuery = query(collection(db, user.uid), orderBy("id"));
+  const completedTasksQuery = query(collection(db, user.uid), where("completed", "==", true));
+  const uncompletedTasksQuery = query(collection(db, user.uid),where("completed", "==", false));
+  const [data , setData] = useState(allTasksQuery);
   const [value, loading, error] = useCollection(data);
   const [fullOpacity , setFullOpacity] = useState(false);
   const [selectValue , setSelectValue] = useState("all");
@@ -37,11 +40,12 @@ export default function AllTaskSection({ user }) {
           <select value={selectValue} onChange={(e) => {
             setSelectValue(e.target.value);
             if(e.target.value === "all"){
-              setData(query(collection(db, user.uid), orderBy("id")));
+              setFullOpacity(false);
+              setData(allTasksQuery);
             }else if(e.target.value === "completed"){
-              setData(query(collection(db, user.uid), where("completed" , "==", true)));
+              setData(completedTasksQuery);
             }else if(e.target.value === "uncompleted"){
-              setData(query(collection(db, user.uid), where("completed" , "==", false)));
+              setData(uncompletedTasksQuery);
             }
           }
           } id="options">
