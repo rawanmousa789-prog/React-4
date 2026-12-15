@@ -6,10 +6,12 @@
 
 /* filtered tasks */
 .task .btns{
-  flex-direction: column;
+  flex-direction: row;
   gap:15px;
+  justify-content: center;
+  align-items: center;
 }
-.task .btns button{
+.task .btns button, .add-task{
   background: #19a8e3;
   color: #fff;
   font-size: 15px;

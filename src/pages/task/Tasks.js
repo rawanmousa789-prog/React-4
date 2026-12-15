@@ -21,7 +21,6 @@ export default function Tasks() {
   const [title, setTitle] = useState("");
   const [showLoading, setShowLoading] = useState(false);
   const [showMessage, setShowMessage] = useState(false);
-  
 
   useEffect(() => {
     if (!user) {
@@ -36,45 +35,42 @@ export default function Tasks() {
   };
   const addSubTask = (e) => {
     e.preventDefault();
-    if(!array.includes(subTask)){
+    if (!array.includes(subTask)) {
       array.push(subTask);
-      
     }
     setSubTask("");
   };
 
-
   const titleInput = (e) => {
     e.preventDefault();
     setTitle(e.target.value);
-  }
+  };
   const detailsInput = (e) => {
     e.preventDefault();
     setSubTask(e.target.value);
-  }
-  const submitBTN =async (e) => {
+  };
+  const submitBTN = async (e) => {
     e.preventDefault();
-                          console.log("waiting");
-                          setShowLoading(true);
-                          const idTask = new Date().getTime();
-                          await setDoc(doc(db, user.uid, `${idTask}`), {
-                            id : idTask,
-                            titleTask : title,
-                            details :array ,
-                            completed : false,
-                          });
-                          setShowLoading(false);
-                          setArray([]);
-                          setTitle("");
-                          setShowModal(false)
-                          setShowMessage(true)
-                          setTimeout(() => {
-                            setShowMessage(false)
-                          }, 3000)
-                          
-                          console.log("done");
-  }
-  
+    console.log("waiting");
+    setShowLoading(true);
+    const idTask = new Date().getTime();
+    await setDoc(doc(db, user.uid, `${idTask}`), {
+      id: idTask,
+      titleTask: title,
+      details: array,
+      completed: false,
+    });
+    setShowLoading(false);
+    setArray([]);
+    setTitle("");
+    setShowModal(false);
+    setShowMessage(true);
+    setTimeout(() => {
+      setShowMessage(false);
+    }, 3000);
+
+    console.log("done");
+  };
 
   if (loading) {
     return (
@@ -110,34 +106,38 @@ export default function Tasks() {
           <main className="task">
             <section className="layout">
               {/* filtered tasks */}
-              <section className="btns flex">
-                <select id="options">
-                  <option value="all">All Tasks</option>
-                  <option value="completed">Completed</option>
-                  <option value="uncompleted">Uncompleted</option>
-                </select>
-                <button>Newest First</button>
-                <button>Oldest First</button>
-                <button
-                  className="add-task"
-                  onClick={() => {
-                    setShowModal(true);
-                  }}
-                >
-                  Add Task <FaPlus />{" "}
-                </button>
-                {showModal && ( <TaskModal closeModal={closeModal} addSubTask={addSubTask} titleInput={titleInput} 
-                detailsInput={detailsInput} submitBTN={submitBTN} subTask={subTask} title={title} 
-                array={array} showLoading={showLoading} /> )}
-                <p className="success-message"
-                style={{right: showMessage ? "10vw" : "100vw"}}
-                >Task added Successfuly
-                  <i className="fa-solid fa-check"></i></p>
-              </section>
 
               {/* all tasks */}
               <AllTaskSection user={user} />
             </section>
+            <button
+              className="add-task"
+              onClick={() => {
+                setShowModal(true);
+              }}
+            >
+              Add Task <FaPlus />{" "}
+            </button>
+            {showModal && (
+              <TaskModal
+                closeModal={closeModal}
+                addSubTask={addSubTask}
+                titleInput={titleInput}
+                detailsInput={detailsInput}
+                submitBTN={submitBTN}
+                subTask={subTask}
+                title={title}
+                array={array}
+                showLoading={showLoading}
+              />
+            )}
+            <p
+              className="success-message"
+              style={{ right: showMessage ? "10vw" : "100vw" }}
+            >
+              Task added Successfuly
+              <i className="fa-solid fa-check"></i>
+            </p>
           </main>
 
           <Footer />

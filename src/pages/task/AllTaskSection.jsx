@@ -1,62 +1,78 @@
 import { Link } from "react-router";
 import { useCollection } from "react-firebase-hooks/firestore";
-import { collection, query } from "firebase/firestore";
-import {  db } from "../../firebase/Config";
+import { collection, limit, orderBy, query } from "firebase/firestore";
+import { db } from "../../firebase/Config";
 import Moment from "react-moment";
+import { useState } from "react";
 
-
-export default function AllTaskSection({user}) {
-  const [value, loading, error] = useCollection(
-    query(collection(db, user.uid), orderBy("id", "desc"));
+export default function AllTaskSection({ user }) {
+  const [data , setData] = useState(query(collection(db, user.uid), orderBy("id")));
+  const [value, loading, error] = useCollection(data);
 
   if (loading) {
-      return (
-        <div>
-          <p>Initialising User...</p>
-        </div>
-      );
-    }
+    return (
+      <div>
+        <p>Initialising User...</p>
+      </div>
+    );
+  }
   if (error) {
-      return (
-        <div>
-          <p>Error: {error.message}</p>
-        </div>
-      );
+    return (
+      <div>
+        <p>Error: {error.message}</p>
+      </div>
+    );
+  }
+  if (value) {
+    console.log(value.docs.length);
+    function setShowModal(arg0) {
+      throw new Error("Function not implemented.");
     }
-    if (value) {
-      console.log(value.docs.length)
-  return (
-  <section className="flex all-tasks">
-    {value.docs.length === 0 && <p >Congratulations! you have completed all tasks.</p> }
-    {value.docs.map((item) => {
-      return (
-        <article className="one-task" key={item.id}>
-          <Link className="task-link" to={`/edit-task/${item.data().id}`}>
-            <h2>{item.data().titleTask}</h2>
-            <ul>
-              {item.data().details.map((
-// @ts-ignore
-              detail, index) =>{
-                if(index<2){
-                  return(
-                <li key={index}>{detail}</li>
-              )}else{
-                return false;
-              }
-                
-              } )}
-            </ul>
-            <p className="time"><Moment
-                  className="date"
-                  fromNow
-                  date={item.data().id}
-                /></p>
-          </Link>
-        </article>
-      );
-    })}
-  </section>
 
-  )
+    return (
+      <div>
+        <section className="btns flex">
+          <select id="options">
+            <option value="all">All Tasks</option>
+            <option value="completed">Completed</option>
+            <option value="uncompleted">Uncompleted</option>
+          </select>
+          <button onClick={() => {
+            setData(query(collection(db, user.uid), orderBy("id", "desc")));
+          }
+          }>Newest First</button>
+          <button onClick={() => {
+            setData(query(collection(db, user.uid), orderBy("id", "asc")));
+          }
+          }>Oldest First</button>
+        </section>
+        <section className="flex all-tasks">
+          {value.docs.length === 0 && (
+            <p>Congratulations! you have completed all tasks.</p>
+          )}
+          {value.docs.map((item) => {
+            return (
+              <article className="one-task" key={item.id}>
+                <Link className="task-link" to={`/edit-task/${item.data().id}`}>
+                  <h2>{item.data().titleTask}</h2>
+                  <ul>
+                    {item.data().details.map((detail, index) => {
+                      if (index < 2) {
+                        return <li key={index}>{detail}</li>;
+                      } else {
+                        return false;
+                      }
+                    })}
+                  </ul>
+                  <p className="time">
+                    <Moment className="date" fromNow date={item.data().id} />
+                  </p>
+                </Link>
+              </article>
+            );
+          })}
+        </section>
+      </div>
+    );
   }
 }
