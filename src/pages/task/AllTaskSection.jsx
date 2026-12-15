@@ -8,6 +8,8 @@ import { useState } from "react";
 export default function AllTaskSection({ user }) {
   const [data , setData] = useState(query(collection(db, user.uid), orderBy("id")));
   const [value, loading, error] = useCollection(data);
+  const [fullOpacity , setFullOpacity] = useState(false);
+
 
   if (loading) {
     return (
@@ -25,9 +27,9 @@ export default function AllTaskSection({ user }) {
   }
   if (value) {
     console.log(value.docs.length);
-    function setShowModal(arg0) {
-      throw new Error("Function not implemented.");
-    }
+    // function setShowModal() {
+    //   throw new Error("Function not implemented.");
+    // }
 
     return (
       <div>
@@ -37,11 +39,15 @@ export default function AllTaskSection({ user }) {
             <option value="completed">Completed</option>
             <option value="uncompleted">Uncompleted</option>
           </select>
-          <button onClick={() => {
+          <button style={{opacity: fullOpacity? 1 : 0.5}}
+          onClick={() => {
+            setFullOpacity(true);
             setData(query(collection(db, user.uid), orderBy("id", "desc")));
           }
           }>Newest First</button>
-          <button onClick={() => {
+          <button style={{opacity: fullOpacity? 0.5 : 1}}
+          onClick={() => {
+            setFullOpacity(false);
             setData(query(collection(db, user.uid), orderBy("id", "asc")));
           }
           }>Oldest First</button>
