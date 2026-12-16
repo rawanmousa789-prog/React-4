@@ -17,6 +17,7 @@ h1 {
 .main-list {
   padding: 20px;
   font-size: 19px;
+  cursor: pointer;
 }
 
 .main-link:hover, .main-link.active {
@@ -41,14 +42,16 @@ li.lang:hover ul.drop-menu {
 }
 ul.drop-menu li{
   padding: 5px;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
   text-align: start;
   transition: all 0.3s ease-in-out;
-
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 ul.drop-menu li:hover{
   background-color: rgb(21, 2, 79);
   box-shadow: 0 0 5px rgb(21, 2, 79);
-  font-size: 16px;
+  font-size: 15px;
 }
