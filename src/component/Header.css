@@ -27,3 +27,28 @@ h1 {
 .signOut{
   all : unset;
 }
+ul.drop-menu {
+  display: none;
+  position: absolute;
+  background-color: #19a8e3;
+  padding: 10px;
+  border-radius: 5px;
+  top:60px;
+
+}
+li.lang:hover ul.drop-menu {
+  display: block;
+}
+ul.drop-menu li{
+  padding: 5px;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: start;
+  transition: all 0.3s ease-in-out;
+
+}
+ul.drop-menu li:hover{
+  background-color: rgb(21, 2, 79);
+  box-shadow: 0 0 5px rgb(21, 2, 79);
+  font-size: 16px;
+}

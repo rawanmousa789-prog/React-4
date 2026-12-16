@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useCollection } from "react-firebase-hooks/firestore";
-import { collection, limit, orderBy, query, where } from "firebase/firestore";
+import { collection, orderBy, query, where } from "firebase/firestore";
 import { db } from "../../firebase/Config";
 import Moment from "react-moment";
 import { useState } from "react";
@@ -29,7 +29,7 @@ export default function AllTaskSection({ user }) {
     );
   }
   if (value) {
-    console.log(value.docs.length);
+    // console.log(value.docs.length);
     // function setShowModal() {
     //   throw new Error("Function not implemented.");
     // }

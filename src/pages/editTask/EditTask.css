@@ -135,6 +135,11 @@
   border-radius: 5px;
   cursor: pointer;
   transition:all 0.4s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin:15px auto;
+  width: 50%;
 }
 .edit-task .add-sub-task:hover{
   background-color: #197399;
