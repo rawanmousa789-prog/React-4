@@ -16,6 +16,20 @@ export default function Header() {
   let navigate = useNavigate();
   const [user, loading, error] = useAuthState(auth);
   const { theme, changeTheme } = useContext(Data);
+    if (loading) {
+        return (
+          <div>
+            <p>Initialising User...</p>
+          </div>
+        );
+      }
+      if (error) {
+        return (
+          <div>
+            <p>Error: {error.message}</p>
+          </div>
+        );
+      }
   return (
     <div>
       <header className="header">
